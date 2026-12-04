@@ -17,11 +17,11 @@ Globals:
   Api:
     TracingEnabled: true
 
-Parameters:
-  DomainName:
-    Description: Subdomain for portfolio site
-    Type: String
-    Default: resume.gocloud.com.ng
+# Parameters:
+#   DomainName:
+#     Description: Subdomain for portfolio site
+#     Type: String
+#     Default: resume.gocloud.com.ng
   
 Resources:
   MyWebsiteBucket:
@@ -62,8 +62,8 @@ Resources:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
-        Aliases:
-          - !Sub '${DomainName}'
+        # Aliases:
+        #   - !Sub '${DomainName}'
         DefaultCacheBehavior:
           Compress: true
           DefaultTTL: 0
@@ -84,9 +84,10 @@ Resources:
             S3OriginConfig: {}
         PriceClass: 'PriceClass_All'
         ViewerCertificate:
-          AcmCertificateArn: !Ref StackCertificate
-          MinimumProtocolVersion: 'TLSv1.2_2021'
-          SslSupportMethod: 'sni-only'
+          CloudFrontDefaultCertificate: true
+          # AcmCertificateArn: !Ref StackCertificate
+          # MinimumProtocolVersion: 'TLSv1.2_2021'
+          # SslSupportMethod: 'sni-only'
       Tags:
         - Key: Name
           Value: cloud-resume-challenge
@@ -102,25 +103,25 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
-  Route53RecordSet:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId: Z101911431POAUJIP06N9
-      Name: !Sub '${DomainName}'
-      Type: 'A'
-      AliasTarget:
-        DNSName: !GetAtt CloudFrontDistribution.DomainName
-        EvaluateTargetHealth: false
-        HostedZoneId: Z2FDTNDATAQYW2
+  # Route53RecordSet:
+  #   Type: AWS::Route53::RecordSet
+  #   Properties:
+  #     HostedZoneId: Z101911431POAUJIP06N9
+  #     Name: !Sub '${DomainName}'
+  #     Type: 'A'
+  #     AliasTarget:
+  #       DNSName: !GetAtt CloudFrontDistribution.DomainName
+  #       EvaluateTargetHealth: false
+  #       HostedZoneId: Z2FDTNDATAQYW2
 
-  StackCertificate:
-    Type: AWS::CertificateManager::Certificate
-    Properties:
-      DomainName: !Sub '${DomainName}'
-      DomainValidationOptions:
-        - DomainName: !Sub '${DomainName}'
-          HostedZoneId: Z101911431POAUJIP06N9
-      ValidationMethod: DNS
+  # StackCertificate:
+  #   Type: AWS::CertificateManager::Certificate
+  #   Properties:
+  #     DomainName: !Sub '${DomainName}'
+  #     DomainValidationOptions:
+  #       - DomainName: !Sub '${DomainName}'
+  #         HostedZoneId: Z101911431POAUJIP06N9
+  #     ValidationMethod: DNS
 
   CountGetFunction:
     Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
@@ -288,15 +289,16 @@ Outputs:
   AlarmSNSTopic:
     Description: ARN of Alarm SNS Topic
     Value: !Ref AlarmSNSTopic
-  StackCertificateArn:
-    Description: Issued certificate
-    Value: !Ref StackCertificate
+  # StackCertificateArn:
+  #   Description: Issued certificate
+  #   Value: !Ref StackCertificate
   CloudFrontDistribution:
     Description: CloudFront distribution
     Value: !GetAtt CloudFrontDistribution.DomainName
   WebsiteDomainName:
     Description: Website address
-    Value: !Sub '${DomainName}'       
+    # Value: !Sub '${DomainName}'
+    Value: !GetAtt CloudFrontDistribution.DomainName     
   MyWebsiteBucket:
     Description: Website bucket
     Value: !Ref MyWebsiteBucket
