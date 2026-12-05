@@ -1,6 +1,6 @@
 describe('website test', () => {
     beforeEach(() => {
-        cy.visit('dk4vjgt3kple1.cloudfront.net')
+        cy.visit(Cypress.env('SITE_URL'))
     })
 
     context('navigation tests', () => {

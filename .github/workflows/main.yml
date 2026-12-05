@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 env:
-  AWS_REGION : "us-east-1"
+  AWS_REGION: "us-east-1"
 
 permissions:
   id-token: write
@@ -19,32 +19,47 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout (clone the repository)
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v6
 
-    - name: Install node
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
 
-    - name: Install dependencies
-      run: npm install
+      - name: Install AWS SAM CLI
+        uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
 
-    - name: Install AWS SAM CLI
-      uses: aws-actions/setup-sam@v2
-      with:
-        use-installer: true
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::633841884147:role/resume-infrastructure
+          aws-region: ${{ env.AWS_REGION }}
 
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v4
-      with:
-        role-to-assume: arn:aws:iam::633841884147:role/resume-infrastructure
-        aws-region: ${{ env.AWS_REGION }}
+      - run: sam build --use-container
+      - run: sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
 
-    - run: sam build --use-container
-    - run: sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
+      - name: Resolve stack outputs
+        if: github.event_name == 'push'
+        id: stack
+        run: |
+          echo "site_url=https://$(aws cloudformation describe-stacks \
+            --stack-name cloud-resume-challenge \
+            --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistribution'].OutputValue" \
+            --output text)" >> "$GITHUB_OUTPUT"
+          echo "api_url=$(aws cloudformation describe-stacks \
+            --stack-name cloud-resume-challenge \
+            --query "Stacks[0].Outputs[?OutputKey=='VisitorCountGetApi'].OutputValue" \
+            --output text | sed 's|get-count/||')" >> "$GITHUB_OUTPUT"
 
-    - name: Cypress test
-      uses: cypress-io/github-action@v6
-      with:
-        start: npx cypress run
+      - name: Cypress test
+        if: github.event_name == 'push'
+        uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+        env:
+          CYPRESS_BASE_URL: ${{ steps.stack.outputs.api_url }}
+          CYPRESS_SITE_URL: ${{ steps.stack.outputs.site_url }}
