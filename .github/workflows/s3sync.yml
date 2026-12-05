@@ -1,28 +1,31 @@
-# The workflow Creates static website using aws s3
 name: Sync website content to S3
 on:
-  push
+  workflow_run:
+    workflows: ["Deploy to AWS, Test using Cypress"]
+    types: [completed]
+    branches: [main]
+
 env:
-  BUCKET_NAME : "cloud-resume-challenge-mywebsitebucket-uyx5opkfwprw"
-  AWS_REGION : "us-east-1"
+  AWS_REGION: "us-east-1"
 
 permissions:
-  id-token: write   # This is required for requesting the JWT
-  contents: read    # This is required for actions/checkout
+  id-token: write
+  contents: read
+
 jobs:
   S3PackageUpload:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Git clone the repository
-        uses: actions/checkout@v4
-
-      - name: Configure aws credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::633841884147:role/s3-deployments
           aws-region: ${{ env.AWS_REGION }}
-
-      # Upload a file to AWS s3
-      - name:  Copy assets to s3
+      - name: Copy assets to s3
         run: |
-          aws s3 sync ./website-content-v2 s3://${{ env.BUCKET_NAME }}/
+          BUCKET=$(aws cloudformation describe-stacks \
+            --stack-name cloud-resume-challenge \
+            --query "Stacks[0].Outputs[?OutputKey=='MyWebsiteBucket'].OutputValue" \
+            --output text)
+          aws s3 sync ./website-content-v2 "s3://${BUCKET}/"
