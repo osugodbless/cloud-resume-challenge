@@ -3,9 +3,14 @@ const { defineConfig } = require("cypress");
 module.exports = defineConfig({
   e2e: {
     setupNodeEvents(on, config) {
-      config.baseUrl = process.env.CYPRESS_BASE_URL || config.baseUrl;
-      config.env.SITE_URL =
-        process.env.CYPRESS_SITE_URL || config.env.SITE_URL;
+      const baseUrl = process.env.CYPRESS_BASE_URL;
+      if (baseUrl && /^https?:\/\//.test(baseUrl)) {
+        config.baseUrl = baseUrl;
+      }
+      const siteUrl = process.env.CYPRESS_SITE_URL;
+      if (siteUrl && /^https?:\/\//.test(siteUrl)) {
+        config.env.SITE_URL = siteUrl;
+      }
       return config;
     },
     baseUrl: "https://wqabrgtjul.execute-api.us-east-1.amazonaws.com/Prod",
