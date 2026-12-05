@@ -5,7 +5,7 @@ module.exports = defineConfig({
     setupNodeEvents(on, config) {
       // implement node event listeners here
     },
-    baseUrl: "https://fustyrtx8a.execute-api.us-east-1.amazonaws.com/Prod"
+    baseUrl: "https://wqabrgtjul.execute-api.us-east-1.amazonaws.com/Prod"
 
   },
 });

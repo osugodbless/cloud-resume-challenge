@@ -1,6 +1,6 @@
 describe('website test', () => {
     beforeEach(() => {
-        cy.visit('resume.gocloud.com.ng')
+        cy.visit('dk4vjgt3kple1.cloudfront.net')
     })
 
     context('navigation tests', () => {

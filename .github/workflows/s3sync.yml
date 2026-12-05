@@ -1,28 +1,28 @@
+# The workflow Creates static website using aws s3
 name: Sync website content to S3
 on:
-  workflow_run:
-    workflows: ["Deploy to AWS, Test using Cypress"]
-    types: [completed]
-    branches: [main]
-
+  push
 env:
-  AWS_REGION: "us-east-1"
+  AWS_REGION : "us-east-1"
 
 permissions:
-  id-token: write
-  contents: read
-
+  id-token: write   # This is required for requesting the JWT
+  contents: read    # This is required for actions/checkout
 jobs:
   S3PackageUpload:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
+      - name: Git clone the repository
+        uses: actions/checkout@v4
+
+      - name: Configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::633841884147:role/s3-deployments
           aws-region: ${{ env.AWS_REGION }}
-      - name: Copy assets to s3
+
+      # Upload a file to AWS s3
+      - name:  Copy assets to s3
         run: |
           BUCKET=$(aws cloudformation describe-stacks \
             --stack-name cloud-resume-challenge \

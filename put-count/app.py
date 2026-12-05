@@ -22,7 +22,7 @@ def lambda_handler(event, context):
         api_gateway_response = {
             'statusCode': 200,
             'headers': {
-                'Access-Control-Allow-Origin': 'https://osu-resume.com.ng',
+                'Access-Control-Allow-Origin': '*',
                 'Access-Control-Allow-Methods': 'POST',
                 'Access-Control-Allow-Headers': '*'
             },
