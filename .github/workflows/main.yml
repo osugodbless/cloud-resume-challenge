@@ -46,14 +46,21 @@ jobs:
         if: github.event_name == 'push'
         id: stack
         run: |
-          echo "site_url=https://$(aws cloudformation describe-stacks \
+          CF_DOMAIN=$(aws cloudformation describe-stacks \
             --stack-name cloud-resume-challenge \
-            --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistribution'].OutputValue" \
-            --output text)" >> "$GITHUB_OUTPUT"
-          echo "api_url=$(aws cloudformation describe-stacks \
+            --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistribution'].OutputValue | [0]" \
+            --output text)
+          API_URL=$(aws cloudformation describe-stacks \
             --stack-name cloud-resume-challenge \
-            --query "Stacks[0].Outputs[?OutputKey=='VisitorCountGetApi'].OutputValue" \
-            --output text | sed 's|get-count/||')" >> "$GITHUB_OUTPUT"
+            --query "Stacks[0].Outputs[?OutputKey=='VisitorCountGetApi'].OutputValue | [0]" \
+            --output text)
+          API_BASE="${API_URL%get-count/}"
+          if [ -z "$CF_DOMAIN" ] || [ "$CF_DOMAIN" = "None" ] || [ -z "$API_BASE" ] || [ "$API_BASE" = "None" ]; then
+            echo "Failed to resolve stack outputs: CF_DOMAIN=$CF_DOMAIN API_URL=$API_URL"
+            exit 1
+          fi
+          echo "site_url=https://${CF_DOMAIN}" >> "$GITHUB_OUTPUT"
+          echo "api_url=${API_BASE}" >> "$GITHUB_OUTPUT"
 
       - name: Cypress test
         if: github.event_name == 'push'
