@@ -42,34 +42,7 @@ jobs:
       - run: sam build --use-container
       - run: sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
 
-      - name: Resolve stack outputs
-        if: github.event_name == 'push'
-        id: stack
-        run: |
-          CF_DOMAIN=$(aws cloudformation describe-stacks \
-            --stack-name cloud-resume-challenge \
-            --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistribution'].OutputValue | [0]" \
-            --output text)
-          API_URL=$(aws cloudformation describe-stacks \
-            --stack-name cloud-resume-challenge \
-            --query "Stacks[0].Outputs[?OutputKey=='VisitorCountGetApi'].OutputValue | [0]" \
-            --output text)
-          API_BASE="${API_URL%get-count/}"
-          SITE_URL="https://${CF_DOMAIN}"
-          echo "Resolved CF_DOMAIN=$CF_DOMAIN"
-          echo "Resolved API_BASE=$API_BASE"
-          if [[ ! "$SITE_URL" =~ ^https://[A-Za-z0-9.-]+$ ]] || [[ ! "$API_BASE" =~ ^https:// ]]; then
-            echo "Failed to resolve valid stack outputs: SITE_URL=$SITE_URL API_BASE=$API_BASE"
-            exit 1
-          fi
-          echo "site_url=${SITE_URL}" >> "$GITHUB_OUTPUT"
-          echo "api_url=${API_BASE}" >> "$GITHUB_OUTPUT"
-
       - name: Cypress test
-        if: github.event_name == 'push'
         uses: cypress-io/github-action@v7
         with:
-          browser: chrome
-        env:
-          API_BASE_URL: ${{ steps.stack.outputs.api_url }}
-          SITE_URL: ${{ steps.stack.outputs.site_url }}
+          start: npx cypress run
