@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-label="Architecture diagram: browser loads resume from CloudFront and S3; visitor counter calls API Gateway to Lambda functions backed by DynamoDB; CloudWatch alarms notify via SNS, PagerDuty, and a Slack Lambda; GitHub Actions deploys via SAM and syncs the site to S3.">
+  <title>Architecture diagram: browser loads resume from CloudFront and S3; visitor counter calls API Gateway to Lambda functions backed by DynamoDB; CloudWatch alarms notify via SNS, PagerDuty, and a Slack Lambda; GitHub Actions deploys via SAM and syncs the site to S3.</title>
   <defs>
     <style>
       .bg { fill: #0b1220; }

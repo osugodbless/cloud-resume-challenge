@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="156" height="28" viewBox="0 0 156 28" role="img" aria-label="CI/CD: GitHub Actions">
+  <title>CI/CD: GitHub Actions</title>
   <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-opacity=".05"/></linearGradient>
   <mask id="r"><rect width="156" height="28" rx="4" fill="#fff"/></mask>
   <g mask="url(#r)">

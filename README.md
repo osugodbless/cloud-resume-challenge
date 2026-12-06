@@ -1,12 +1,14 @@
 # Cloud Resume Challenge
 
-<img src="website-content-v2/assets/img/favicon.png" alt="Project icon" width="72" align="right" />
-
 A serverless resume website built on AWS as part of the [Cloud Resume Challenge](https://cloudresumechallenge.dev/) by Forrest Brazeal. This project combines a static frontend, a serverless API, infrastructure as code, and automated testing/deployment into one end-to-end cloud application.
+
+![AWS SAM](assets/readme/badges/aws-sam.svg) ![Serverless](assets/readme/badges/aws-serverless.svg) ![Python 3.12](assets/readme/badges/python.svg) ![Cypress E2E](assets/readme/badges/cypress.svg) ![GitHub Actions](assets/readme/badges/cicd.svg)
 
 **Live site:** [osugodbless.com.ng](https://dk4vjgt3kple1.cloudfront.net/)
 
-![Cloud Resume Challenge architecture](img/cloud-resume-challenge-architecture.png)
+## Cloud Overview
+
+![Cloud Resume Challenge — serverless resume on AWS](assets/readme/cloud-resume-challenge-architecture.png)
 
 ## Overview
 
@@ -29,6 +31,8 @@ The visitor counter works as a simple serverless flow:
 - **Operational monitoring** with CloudWatch alarms, SNS notifications, PagerDuty integration, and a Slack alert Lambda.
 
 ## Architecture
+
+![Cloud Resume Challenge architecture](assets/readme/architecture.svg)
 
 | Layer | AWS Service / Tool | Purpose |
 |---|---|---|

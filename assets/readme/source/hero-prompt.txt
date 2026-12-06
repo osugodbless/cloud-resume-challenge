@@ -1,2 +1,0 @@
-Not used (delegated to pure-SVG composition with real project artifact).
-Hybrid composition was executed as: deterministic SVG layout (hero-layout.svg) + real repository proof artifact (img/cloud-resume-challenge-architecture.png) composed into a PNG/WebP hero. No generative image model was used, so no synthetic subject, no chroma-key removal, and no ImageGen prompt was required. This keeps the hero project-native and evidence-based.
