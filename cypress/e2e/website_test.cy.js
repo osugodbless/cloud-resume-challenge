@@ -1,6 +1,10 @@
 describe('website test', () => {
     beforeEach(() => {
-        cy.visit(Cypress.env('SITE_URL'))
+        const siteUrl = Cypress.env('SITE_URL');
+        const url = /^https?:\/\/[^*\s]+$/.test(siteUrl)
+            ? siteUrl
+            : 'https://dk4vjgt3kple1.cloudfront.net';
+        cy.visit(url);
     })
 
     context('navigation tests', () => {

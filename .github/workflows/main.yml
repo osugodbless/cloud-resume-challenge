@@ -71,5 +71,5 @@ jobs:
         with:
           browser: chrome
         env:
-          CYPRESS_BASE_URL: ${{ steps.stack.outputs.api_url }}
-          CYPRESS_SITE_URL: ${{ steps.stack.outputs.site_url }}
+          API_BASE_URL: ${{ steps.stack.outputs.api_url }}
+          SITE_URL: ${{ steps.stack.outputs.site_url }}

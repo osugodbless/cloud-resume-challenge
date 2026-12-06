@@ -19,11 +19,14 @@ function validHttpUrl(value) {
 module.exports = defineConfig({
   e2e: {
     setupNodeEvents(on, config) {
-      const baseUrl = process.env.CYPRESS_BASE_URL;
+      const baseUrl = process.env.API_BASE_URL || process.env.CYPRESS_BASE_URL;
       config.baseUrl = validHttpUrl(baseUrl) ? baseUrl : DEFAULT_BASE_URL;
 
-      const siteUrl = process.env.CYPRESS_SITE_URL;
+      const siteUrl = process.env.SITE_URL || process.env.CYPRESS_SITE_URL;
       config.env.SITE_URL = validHttpUrl(siteUrl) ? siteUrl : DEFAULT_SITE_URL;
+
+      delete process.env.CYPRESS_BASE_URL;
+      delete process.env.CYPRESS_SITE_URL;
       return config;
     },
     baseUrl: DEFAULT_BASE_URL,
