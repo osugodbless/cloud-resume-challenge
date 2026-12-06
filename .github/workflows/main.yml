@@ -55,11 +55,14 @@ jobs:
             --query "Stacks[0].Outputs[?OutputKey=='VisitorCountGetApi'].OutputValue | [0]" \
             --output text)
           API_BASE="${API_URL%get-count/}"
-          if [ -z "$CF_DOMAIN" ] || [ "$CF_DOMAIN" = "None" ] || [ -z "$API_BASE" ] || [ "$API_BASE" = "None" ]; then
-            echo "Failed to resolve stack outputs: CF_DOMAIN=$CF_DOMAIN API_URL=$API_URL"
+          SITE_URL="https://${CF_DOMAIN}"
+          echo "Resolved CF_DOMAIN=$CF_DOMAIN"
+          echo "Resolved API_BASE=$API_BASE"
+          if [[ ! "$SITE_URL" =~ ^https://[A-Za-z0-9.-]+$ ]] || [[ ! "$API_BASE" =~ ^https:// ]]; then
+            echo "Failed to resolve valid stack outputs: SITE_URL=$SITE_URL API_BASE=$API_BASE"
             exit 1
           fi
-          echo "site_url=https://${CF_DOMAIN}" >> "$GITHUB_OUTPUT"
+          echo "site_url=${SITE_URL}" >> "$GITHUB_OUTPUT"
           echo "api_url=${API_BASE}" >> "$GITHUB_OUTPUT"
 
       - name: Cypress test
