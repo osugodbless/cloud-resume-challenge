@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="149" height="28" viewBox="0 0 149 28" role="img" aria-label="runtime: Python 3.12">
+  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-opacity=".05"/></linearGradient>
+  <mask id="r"><rect width="149" height="28" rx="4" fill="#fff"/></mask>
+  <g mask="url(#r)">
+    <rect width="60.4" height="28" fill="#3a4553"/>
+    <rect x="60.4" width="89.2" height="28" fill="#3776ab"/>
+    <rect width="149" height="28" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11">
+    <text x="30.2" y="18" fill="#f0f3f6">runtime</text>
+    <text x="105.0" y="18" fill="#ffffff" font-weight="600">Python 3.12</text>
+  </g>
+</svg>

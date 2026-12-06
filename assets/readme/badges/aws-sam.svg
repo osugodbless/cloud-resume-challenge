@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="171" height="28" viewBox="0 0 171 28" role="img" aria-label="infrastructure: AWS SAM">
+  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-opacity=".05"/></linearGradient>
+  <mask id="r"><rect width="171" height="28" rx="4" fill="#fff"/></mask>
+  <g mask="url(#r)">
+    <rect width="110.8" height="28" fill="#3a4553"/>
+    <rect x="110.8" width="60.4" height="28" fill="#d97706"/>
+    <rect width="171" height="28" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11">
+    <text x="55.4" y="18" fill="#f0f3f6">infrastructure</text>
+    <text x="141.0" y="18" fill="#ffffff" font-weight="600">AWS SAM</text>
+  </g>
+</svg>

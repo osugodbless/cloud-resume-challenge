@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-label="Architecture diagram: browser loads resume from CloudFront and S3; visitor counter calls API Gateway to Lambda functions backed by DynamoDB; CloudWatch alarms notify via SNS, PagerDuty, and a Slack Lambda; GitHub Actions deploys via SAM and syncs the site to S3.">
+  <defs>
+    <style>
+      .bg { fill: #0b1220; }
+      .title { fill: #eef4ff; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 34px; font-weight: 700; }
+      .subtitle { fill: #9fb0c9; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 18px; }
+      .section { fill: #8bd3ff; font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 13px; letter-spacing: 1.5px; }
+      .node { fill: #121d31; stroke: #2a3f63; stroke-width: 1.5; }
+      .nodeSoft { fill: #101a2c; stroke: #223555; stroke-width: 1.5; }
+      .aws { fill: #ff9900; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+      .name { fill: #eef4ff; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 20px; font-weight: 600; }
+      .desc { fill: #9fb0c9; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 14px; }
+      .small { fill: #9fb0c9; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 13px; }
+      .arrow { stroke: #5f87b8; stroke-width: 2; fill: none; }
+      .arrowAccent { stroke: #ff9900; stroke-width: 2; fill: none; }
+      .arrowTeal { stroke: #2dd4bf; stroke-width: 2; fill: none; }
+      .arrowMuted { stroke: #6f8bb2; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+      .legend { fill: #cfe0f7; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: 14px; }
+    </style>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5f87b8" />
+    </marker>
+    <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ff9900" />
+    </marker>
+    <marker id="arrTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2dd4bf" />
+    </marker>
+    <marker id="arrMuted" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6f8bb2" />
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#142038" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="760" rx="0"/>
+  <rect fill="url(#grid)" x="0" y="0" width="1200" height="760"/>
+
+  <!-- header -->
+  <text class="title" x="48" y="58">Cloud Resume Challenge — architecture</text>
+  <text class="subtitle" x="48" y="86">Static resume delivery, serverless visitor counter, and automated deploy/test on AWS.</text>
+  <line x1="48" y1="104" x2="1152" y2="104" stroke="#223555" stroke-width="1"/>
+
+  <!-- section labels -->
+  <text class="section" x="48" y="140">USER &amp; DELIVERY</text>
+  <text class="section" x="430" y="140">VISITOR COUNTER API</text>
+  <text class="section" x="860" y="140">DATA &amp; OBSERVABILITY</text>
+  <text class="section" x="430" y="520">CI/CD</text>
+
+  <!-- User node -->
+  <g transform="translate(48,170)">
+    <rect class="node" x="0" y="0" width="150" height="86" rx="12"/>
+    <text class="aws" x="18" y="28">USER</text>
+    <text class="name" x="18" y="54">Browser</text>
+    <text class="desc" x="18" y="74">loads resume site</text>
+  </g>
+
+  <!-- CloudFront -->
+  <g transform="translate(250,150)">
+    <rect class="node" x="0" y="0" width="150" height="126" rx="12"/>
+    <text class="aws" x="18" y="28">AMAZON</text>
+    <text class="name" x="18" y="54">CloudFront</text>
+    <text class="desc" x="18" y="76">HTTPS delivery</text>
+    <text class="desc" x="18" y="96">default certificate</text>
+  </g>
+
+  <!-- S3 -->
+  <g transform="translate(250,320)">
+    <rect class="node" x="0" y="0" width="150" height="106" rx="12"/>
+    <text class="aws" x="18" y="28">AMAZON S3</text>
+    <text class="name" x="18" y="54">Website</text>
+    <text class="desc" x="18" y="76">static assets</text>
+  </g>
+
+  <!-- API Gateway -->
+  <g transform="translate(470,190)">
+    <rect class="node" x="0" y="0" width="170" height="126" rx="12"/>
+    <text class="aws" x="18" y="28">API GATEWAY</text>
+    <text class="name" x="18" y="54">REST API</text>
+    <text class="desc" x="18" y="78">GET /get-count</text>
+    <text class="desc" x="18" y="98">POST /post-count</text>
+  </g>
+
+  <!-- Get Lambda -->
+  <g transform="translate(690,150)">
+    <rect class="node" x="0" y="0" width="150" height="96" rx="12"/>
+    <text class="aws" x="18" y="28">AWS LAMBDA</text>
+    <text class="name" x="18" y="54">get-count</text>
+    <text class="desc" x="18" y="74">Python 3.12</text>
+  </g>
+
+  <!-- Post Lambda -->
+  <g transform="translate(690,280)">
+    <rect class="node" x="0" y="0" width="150" height="96" rx="12"/>
+    <text class="aws" x="18" y="28">AWS LAMBDA</text>
+    <text class="name" x="18" y="54">put-count</text>
+    <text class="desc" x="18" y="74">Python 3.12</text>
+  </g>
+
+  <!-- DynamoDB -->
+  <g transform="translate(900,200)">
+    <rect class="node" x="0" y="0" width="170" height="126" rx="12"/>
+    <text class="aws" x="18" y="28">AMAZON</text>
+    <text class="name" x="18" y="54">DynamoDB</text>
+    <text class="desc" x="18" y="78">Count_Table</text>
+    <text class="desc" x="18" y="98">visitor_count</text>
+  </g>
+
+  <!-- Observability -->
+  <g transform="translate(900,390)">
+    <rect class="nodeSoft" x="0" y="0" width="170" height="76" rx="12"/>
+    <text class="aws" x="18" y="28">CLOUDWATCH</text>
+    <text class="name" x="18" y="54" font-size="18">Alarms</text>
+  </g>
+  <g transform="translate(900,500)">
+    <rect class="nodeSoft" x="0" y="0" width="170" height="76" rx="12"/>
+    <text class="aws" x="18" y="28">AMAZON SNS</text>
+    <text class="name" x="18" y="54" font-size="18">Alarm topic</text>
+  </g>
+  <g transform="translate(900,610)">
+    <rect class="nodeSoft" x="0" y="0" width="80" height="76" rx="12"/>
+    <text class="aws" x="14" y="28">PAGER</text>
+    <text class="name" x="14" y="54" font-size="16">Duty</text>
+  </g>
+  <g transform="translate(990,610)">
+    <rect class="nodeSoft" x="0" y="0" width="170" height="76" rx="12"/>
+    <text class="aws" x="18" y="28">AWS LAMBDA</text>
+    <text class="name" x="18" y="52" font-size="18">Slack notify</text>
+    <text class="desc" x="18" y="70">webhook via SSM</text>
+  </g>
+
+  <!-- CI/CD row -->
+  <g transform="translate(430,550)">
+    <rect class="node" x="0" y="0" width="160" height="96" rx="12"/>
+    <text class="aws" x="18" y="28">GITHUB</text>
+    <text class="name" x="18" y="54">Actions</text>
+    <text class="desc" x="18" y="74">test &amp; deploy</text>
+  </g>
+  <g transform="translate(630,550)">
+    <rect class="node" x="0" y="0" width="140" height="96" rx="12"/>
+    <text class="aws" x="18" y="28">AWS SAM</text>
+    <text class="name" x="18" y="54">Build</text>
+    <text class="desc" x="18" y="74">deploy stack</text>
+  </g>
+  <g transform="translate(250,560)">
+    <rect class="nodeSoft" x="0" y="0" width="150" height="86" rx="12"/>
+    <text class="aws" x="18" y="28">CYPRESS</text>
+    <text class="name" x="18" y="54" font-size="18">E2E tests</text>
+    <text class="desc" x="18" y="74">site + API</text>
+  </g>
+
+  <!-- arrows: user flow -->
+  <path class="arrow" marker-end="url(#arr)" d="M198,213 L250,213"/>
+  <text class="small" x="206" y="203">HTTPS</text>
+
+  <path class="arrow" marker-end="url(#arr)" d="M325,276 L325,320"/>
+  <text class="small" x="335" y="303">origin</text>
+
+  <path class="arrowAccent" marker-end="url(#arrOrange)" d="M198,240 C320,280 360,260 470,253"/>
+  <text class="small" x="300" y="292" fill="#ffcc80">GET/POST count</text>
+
+  <path class="arrow" marker-end="url(#arr)" d="M640,230 L690,205"/>
+  <path class="arrow" marker-end="url(#arr)" d="M640,275 L690,315"/>
+  <text class="small" x="645" y="250">GET</text>
+  <text class="small" x="645" y="305">POST</text>
+
+  <path class="arrowTeal" marker-end="url(#arrTeal)" d="M840,198 L900,235"/>
+  <path class="arrowTeal" marker-end="url(#arrTeal)" d="M840,328 L900,290"/>
+  <text class="small" x="848" y="205" fill="#99f6e4">read</text>
+  <text class="small" x="848" y="332" fill="#99f6e4">update</text>
+
+  <!-- observability arrows -->
+  <path class="arrowMuted" marker-end="url(#arrMuted)" d="M765,246 L765,428 L900,428"/>
+  <path class="arrowMuted" marker-end="url(#arrMuted)" d="M765,376 L765,428"/>
+  <path class="arrow" marker-end="url(#arr)" d="M985,466 L985,500"/>
+  <path class="arrow" marker-end="url(#arr)" d="M940,576 L940,610"/>
+  <path class="arrow" marker-end="url(#arr)" d="M1030,576 L1030,610"/>
+
+  <!-- CI/CD arrows -->
+  <path class="arrow" marker-end="url(#arr)" d="M590,598 L630,598"/>
+  <path class="arrow" marker-end="url(#arr)" d="M700,550 L700,470 C700,430 560,430 555,316"/>
+  <text class="small" x="706" y="470">sam deploy</text>
+  <path class="arrow" marker-end="url(#arr)" d="M510,550 L510,470 C510,450 360,450 340,426"/>
+  <text class="small" x="392" y="474">s3 sync site</text>
+  <path class="arrowMuted" marker-end="url(#arrMuted)" d="M430,598 L400,598"/>
+
+  <!-- footer note -->
+  <text class="small" x="48" y="732">Solid arrows: runtime/request flow. Dashed arrows: alerts/test signals. Source: template.yaml, GitHub Actions workflows.</text>
+</svg>
