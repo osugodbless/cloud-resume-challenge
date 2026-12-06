@@ -1,45 +1,40 @@
-import boto3
 import json
 
-# Get the DynamoDB client
-dynamodb = boto3.client('dynamodb')
+import boto3
+
+dynamodb = boto3.client("dynamodb")
+
+TABLE_NAME = "Count_Table"
+KEY = {"Count": {"S": "Visitors"}}
+CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET,OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+}
+
 
 def lambda_handler(event, context):
+    if event.get("httpMethod") == "OPTIONS":
+        return {"statusCode": 200, "headers": CORS_HEADERS, "body": ""}
+
     try:
-        # Get item from DynamoDB
         response = dynamodb.get_item(
-            TableName='Count_Table',
-            Key={'Count': {'S': 'Visitors'}},  # Assuming 'Count' is the primary key
-            ProjectionExpression='visitor_count'  # Specify only the attribute you want to retrieve
+            TableName=TABLE_NAME,
+            Key=KEY,
+            ProjectionExpression="visitor_count",
         )
 
-        # Check if the item exists
-        if 'Item' in response:
-            # Extract the numeric value
-            numeric_value = response['Item']['visitor_count']['N']
+        item = response.get("Item", {})
+        count = item.get("visitor_count", {}).get("N", "0")
 
-            # Construct API Gateway Proxy response
-            api_gateway_response = {
-                'statusCode': 200,
-                'headers': {
-                    'Access-Control-Allow-Origin': '*',
-                    'Access-Control-Allow-Methods': 'GET',
-                    'Access-Control-Allow-Headers': '*'
-                },
-                'body': numeric_value
-            }
-        else:
-            # If item not found
-            api_gateway_response = {
-                'statusCode': 404,
-                'body': json.dumps({'error': 'Item not found'})
-            }
-
-    except Exception as e:
-        # Handle any exceptions
-        api_gateway_response = {
-            'statusCode': 500,
-            'body': json.dumps({'error': str(e)})
+        return {
+            "statusCode": 200,
+            "headers": CORS_HEADERS,
+            "body": count,
         }
-
-    return api_gateway_response
+    except Exception as e:
+        return {
+            "statusCode": 500,
+            "headers": CORS_HEADERS,
+            "body": json.dumps({"error": str(e)}),
+        }

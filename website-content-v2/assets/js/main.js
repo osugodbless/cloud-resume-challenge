@@ -6,10 +6,10 @@
 * License: https://bootstrapmade.com/license/
 */
 
-fetch('https://ryjqiza7hl.execute-api.us-east-1.amazonaws.com/Prod/post-count', {
+fetch('https://wqabrgtjul.execute-api.us-east-1.amazonaws.com/Prod/post-count', {
         method: 'POST',
     })
-    .then(() => fetch('https://ryjqiza7hl.execute-api.us-east-1.amazonaws.com/Prod/get-count'))
+    .then(() => fetch('https://wqabrgtjul.execute-api.us-east-1.amazonaws.com/Prod/get-count'))
     .then(response => {
         if (!response.ok) {
             throw new Error('Failed to fetch visitor count');
